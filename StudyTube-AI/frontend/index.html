@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StudyTube AI</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 40px;
+      background: #f5f5f5;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    input, select, button {
+      padding: 10px;
+      margin: 10px 0;
+      width: 300px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    pre {
+      background: white;
+      padding: 20px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🎓 StudyTube AI</h2>
+
+<input type="text" id="url" placeholder="Paste YouTube link">
+<br>
+
+<select id="format">
+  <option value="2">2 Marks</option>
+  <option value="5">5 Marks</option>
+  <option value="10">10 Marks</option>
+  <option value="16">16 Marks</option>
+</select>
+
+<br>
+
+<button onclick="generate()">Generate Answer</button>
+
+<h3>Result:</h3>
+<pre id="output">Your result will appear here...</pre>
+
+<script>
+async function generate() {
+  const url = document.getElementById("url").value;
+  const format = document.getElementById("format").value;
+
+  document.getElementById("output").innerText = "Loading...";
+
+  try {
+    const res = await fetch("http://localhost:5000/summarize", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ url, format })
+    });
+
+    const data = await res.json();
+
+    document.getElementById("output").innerText =
+      data.summary || data.error;
+
+  } catch (err) {
+    document.getElementById("output").innerText =
+      "Error connecting to server";
+  }
+}
+</script>
+
+</body>
+</html>
